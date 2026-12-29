@@ -25,6 +25,7 @@ The Ticket Management System allows users to create and manage support tickets t
 - SQLite3
 - REST APIs
 - Git & GitHub
+- Docker
 
 ## Project Structure
 
@@ -101,6 +102,37 @@ python manage.py runserver
 The application will be available at:
 
 `http://127.0.0.1:8000/`
+
+## Run with Docker
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with Compose).
+
+1. Copy `.env.example` to `.env` and set your own `SECRET_KEY`.
+2. Build and start the app. Migrations run automatically:
+
+```bash
+docker compose up --build -d
+```
+
+3. Create an admin user, then an API token for that user:
+
+```bash
+docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py drf_create_token <username>
+```
+
+The application will be available at `http://localhost:8000/admin/` and `http://localhost:8000/api/tickets/`.
+Send the token in the `Authorization: Token <token>` header.
+
+Useful commands:
+
+```bash
+docker compose logs -f web   # view logs
+docker compose down          # stop (data is kept)
+docker compose down -v       # stop and DELETE the database
+```
+
+The SQLite database is stored in the `tms_data` Docker volume, separate from the local `db.sqlite3`.
 
 ## API Testing
 

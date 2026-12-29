@@ -1,0 +1,6 @@
+# Only what the app needs at runtime (requirements.txt is the full local environment).
+# Keep the shared versions in step with requirements.txt.
+Django==6.1.4
+djangorestframework==3.18.3
+gunicorn==23.0.0
+whitenoise==6.9.0
